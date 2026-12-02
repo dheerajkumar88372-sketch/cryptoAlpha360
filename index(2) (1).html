@@ -1,198 +1,326 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
 <title>Crypto Alpha 360 | Trading Terminal</title>
 <style>
-:root{--bg:#080d18;--panel:#111a2b;--line:#26334a;--text:#edf3ff;--muted:#91a0b8;--green:#19d49a;--red:#ff647c;--blue:#659cff;--gold:#ffc857}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
-header{padding:20px;background:#101a2c;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:21px;font-weight:800;color:#fff}.logo span{color:var(--blue)}
-.status{color:var(--green);font-size:12px}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#0d1524;border-bottom:1px solid var(--line)}
-nav button,.btn{background:#1b2940;color:#dce7ff;border:1px solid var(--line);padding:10px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
-nav button.active,.btn.primary{background:#2856a6;border-color:#477ed7}
-main{padding:16px;max-width:1400px;margin:auto}.page{display:none}.page.active{display:block}
-h2{font-size:19px;margin:10px 0 15px}h3{font-size:15px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:15px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.label{color:var(--muted);font-size:12px}.value{font-size:22px;font-weight:700;margin-top:9px}
-.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.gold{color:var(--gold)}
-table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:12px}
-th{color:var(--muted)}.tablewrap{overflow:auto}
-.tag{padding:5px 8px;border-radius:6px;background:#203653;color:#a9caff;font-size:11px}
-input,select{background:#0b1423;color:white;border:1px solid var(--line);padding:11px;border-radius:7px;width:100%;margin:5px 0}
-button:disabled{opacity:.5}.muted{color:var(--muted)}.notice{padding:12px;background:#292316;border:1px solid #65502a;color:#f5d28a;border-radius:9px;margin:12px 0;line-height:1.5}
-.signal{border-left:3px solid var(--blue)}.small{font-size:12px;color:var(--muted);line-height:1.5}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142137;--line:#24344c;--text:#e8eef8;--muted:#91a1b8;--green:#00d69a;--red:#ff5572;--blue:#5b9cff;--yellow:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#0c1423;border-bottom:1px solid var(--line);padding:15px;position:sticky;top:0;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800;letter-spacing:.3px}
+.logo span{color:var(--green)}
+.status{font-size:11px;color:var(--green);border:1px solid #176b58;padding:6px 9px;border-radius:20px}
+nav{display:flex;gap:7px;overflow-x:auto;padding-top:14px}
+nav button{background:#17243a;color:#aebbd0;border:1px solid var(--line);padding:9px 12px;border-radius:8px;white-space:nowrap;cursor:pointer}
+nav button.active{background:#123b3a;color:var(--green);border-color:#168b70}
+main{max-width:1400px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:19px;margin:8px 0 15px}
+h3{font-size:15px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.metric{font-size:22px;font-weight:800;margin-top:9px}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.yellow{color:var(--yellow)}
+.blue{color:var(--blue)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+select,input{background:#0b1423;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px;max-width:100%}
+button.action{background:#183b52;color:white;border:1px solid #2d668b;padding:9px 13px;border-radius:7px;cursor:pointer}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}
+th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+.tag{padding:4px 7px;border-radius:5px;font-size:10px;font-weight:bold;background:#25344a}
+.buy{color:var(--green);background:#10352e}
+.sell{color:var(--red);background:#3b202b}
+.wait{color:var(--yellow);background:#3b3220}
+.notice{padding:12px;background:#19263b;border:1px solid var(--line);border-radius:9px;color:#b7c6db;font-size:12px;line-height:1.6;margin:12px 0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.chart{width:100%;height:390px;border:0;border-radius:10px;background:#101a2b}
+.smallgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{font-size:18px}.chart{height:330px}}
+@media(max-width:420px){main{padding:10px}.card{padding:11px}.logo{font-size:17px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">CRYPTO <span>ALPHA 360</span></div>
- <div class="status" id="connection">● Connecting to market data...</div>
+ <div class="top">
+  <div class="logo">CRYPTO <span>ALPHA 360</span></div>
+  <div class="status">● SIGNALS MODE</div>
+ </div>
+ <nav id="navigation">
+  <button class="active" data-page="overview">Overview</button>
+  <button data-page="spot">Spot Signals</button>
+  <button data-page="futures">Futures Scanner</button>
+  <button data-page="whales">Whale Tracker</button>
+  <button data-page="memes">Meme Scanner</button>
+  <button data-page="portfolio">Paper Portfolio</button>
+  <button data-page="settings">Settings</button>
+ </nav>
 </header>
-<nav id="nav">
- <button class="active" data-page="overview">Overview</button>
- <button data-page="spot">Spot Signals</button>
- <button data-page="futures">Futures Signals</button>
- <button data-page="whales">Whale Tracker</button>
- <button data-page="discovery">Meme Scanner</button>
- <button data-page="portfolio">Portfolio</button>
-</nav>
 <main>
+
 <section class="page active" id="overview">
- <h2>Market Overview</h2>
- <div class="grid" id="market">
-  <div class="card"><div class="label">BTC / USDT</div><div class="value">Loading...</div></div>
- </div>
+ <h2>Trading Overview</h2>
  <div class="grid">
-  <div class="card"><div class="label">Trading signals</div><div class="value blue">Spot + Futures</div><p class="small">Technical indicator-based research</p></div>
-  <div class="card"><div class="label">Whale networks</div><div class="value gold">4 Chains</div><p class="small">BNB · Solana · Ethereum · TRON</p></div>
-  <div class="card"><div class="label">Execution</div><div class="value">Paper mode</div><p class="small">Exchange execution not connected</p></div>
+  <div class="card"><div class="muted">BTC Price</div><div class="metric" id="btcPrice">Loading...</div><div class="muted">Binance Spot</div></div>
+  <div class="card"><div class="muted">24H Market Change</div><div class="metric" id="btcChange">--</div><div class="muted">BTC/USDT</div></div>
+  <div class="card"><div class="muted">Spot Pairs Loaded</div><div class="metric" id="spotCount">--</div><div class="muted">Binance USDT pairs</div></div>
+  <div class="card"><div class="muted">Futures Pairs Loaded</div><div class="metric" id="futureCount">--</div><div class="muted">Binance USDT perpetual</div></div>
  </div>
- <div class="card"><h3>BTC / USDT Chart</h3>
- <div style="height:420px"><iframe title="BTC chart" src="https://s.tradingview.com/widgetembed/?symbol=BINANCE%3ABTCUSDT&interval=60&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=0d1524&theme=dark&style=1&timezone=Etc%2FUTC" width="100%" height="100%" frameborder="0" allowtransparency="true"></iframe></div>
+ <div class="sectionhead"><h3>BTC Trading Chart</h3><span class="muted">TradingView</span></div>
+ <iframe class="chart" src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_btc&symbol=BINANCE%3ABTCUSDT&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=0f1726&theme=dark&style=1&timezone=Asia%2FKolkata&withdateranges=1&hideideas=1" allowfullscreen></iframe>
+ <div class="sectionhead"><h3>Live Market Movers</h3><span class="muted" id="marketStatus">Connecting...</span></div>
+ <div class="card tablewrap">
+  <table><thead><tr><th>Pair</th><th>Price</th><th>24H Change</th><th>24H Volume</th></tr></thead>
+  <tbody id="overviewMarkets"><tr><td colspan="4">Loading market data...</td></tr></tbody></table>
  </div>
-</section>
-<section class="page" id="spot">
+ <div class="notice">Signals are analytical ideas, not guaranteed predictions. This terminal does not place trades or connect to your exchange account.</div>
+</section><section class="page" id="spot">
  <h2>Spot Trading Signals</h2>
- <div class="notice">Signals are technical scans, not guaranteed calls. Confirm price and liquidity before trading.</div>
- <div class="card">
- <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
- <select id="spotcoin" style="max-width:180px"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option><option>ADAUSDT</option><option>LINKUSDT</option><option>AVAXUSDT</option></select>
- <button class="btn primary" onclick="scan('spot')">Scan Spot Signal</button>
- </div><div id="spotsignal" class="small" style="margin-top:15px">Choose a coin and scan for a technical setup.</div>
+ <div class="notice">Binance live market data se technical analysis. BUY / SELL / WAIT signals informational hain; automatic trading nahi hoti.</div>
+ <div class="toolbar">
+  <select id="spotExchange"><option value="binance">Binance</option><option value="kcex">KCEX (API pending)</option></select>
+  <select id="spotSort"><option value="volume">Highest Volume</option><option value="change">Biggest Movers</option></select>
+  <button class="action" onclick="loadSpot()">Refresh Signals</button>
  </div>
+ <div class="card tablewrap"><table><thead><tr><th>Pair</th><th>Price</th><th>24H %</th><th>Signal</th><th>Entry</th><th>TP1</th><th>TP2</th><th>TP3</th><th>SL</th></tr></thead><tbody id="spotRows"><tr><td colspan="9">Loading...</td></tr></tbody></table></div>
 </section>
+
 <section class="page" id="futures">
- <h2>Futures Trading Signals</h2>
- <div class="notice">High risk: leverage can liquidate your position. Always size trades according to your risk.</div>
- <div class="card">
- <div style="display:flex;gap:10px;flex-wrap:wrap">
- <select id="futurecoin" style="max-width:180px"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option><option>XRPUSDT</option><option>DOGEUSDT</option></select>
- <button class="btn primary" onclick="scan('futures')">Scan Futures Signal</button>
- </div><div id="futuressignal" class="small" style="margin-top:15px">Scan for LONG / SHORT / WAIT setup.</div>
+ <h2>Futures Scanner</h2>
+ <div class="notice">Binance USDT perpetual market scanner. LONG / SHORT / WAIT signals are generated using EMA 9/21 and RSI. KCEX live API integration is pending verification.</div>
+ <div class="toolbar">
+  <select id="futureExchange"><option value="binance">Binance Futures</option><option value="kcex">KCEX Futures (API pending)</option></select>
+  <select id="futureSort"><option value="volume">Highest Volume</option><option value="change">Biggest Movers</option></select>
+  <button class="action" onclick="loadFutures()">Refresh Scanner</button>
  </div>
+ <div class="card tablewrap"><table><thead><tr><th>Pair</th><th>Price</th><th>24H %</th><th>Signal</th><th>Entry</th><th>TP1</th><th>TP2</th><th>TP3</th><th>SL</th></tr></thead><tbody id="futureRows"><tr><td colspan="9">Loading...</td></tr></tbody></table></div>
 </section>
+
 <section class="page" id="whales">
- <h2>Smart Money & Whale Tracker</h2>
- <div class="notice">Live whale transactions are not connected yet. This section will show verified on-chain activity after blockchain data providers are integrated.</div>
- <div class="grid">
-  <div class="card"><h3>BNB Chain</h3><div class="gold">API pending</div><p class="small">Large wallet buys, sells, transfers</p></div>
-  <div class="card"><h3>Solana</h3><div class="gold">API pending</div><p class="small">Smart money and meme coin accumulation</p></div>
-  <div class="card"><h3>Ethereum</h3><div class="gold">API pending</div><p class="small">Whale transfers and token activity</p></div>
-  <div class="card"><h3>TRON</h3><div class="gold">API pending</div><p class="small">Large wallet movements</p></div>
+ <h2>Multi-Chain Whale Tracker</h2>
+ <div class="notice">Whale transactions require reliable blockchain RPC/indexer services. No fake wallet activity is displayed. Connect a backend/indexer to activate verified live tracking.</div>
+ <div class="toolbar">
+  <select id="whaleChain">
+   <option>All Chains</option><option>BNB Chain</option><option>Solana</option><option>Ethereum</option><option>TRON</option><option>Base</option>
+  </select>
+  <input id="walletInput" placeholder="Paste wallet address to watch">
+  <button class="action" onclick="addWallet()">Add Wallet</button>
  </div>
- <div class="card"><h3>Wallet Watchlist</h3>
- <input id="wallet" placeholder="Paste wallet address">
- <select id="chain"><option>BNB Chain</option><option>Solana</option><option>Ethereum</option><option>TRON</option></select>
- <button class="btn primary" onclick="addWallet()">Add wallet</button>
- <div id="wallets" class="small" style="margin-top:12px">No wallets added.</div>
+ <div class="card">
+  <h3>Wallet Watchlist</h3>
+  <div id="walletList" class="muted">No wallets added yet.</div>
  </div>
+ <div class="sectionhead"><h3>Whale Activity Feed</h3><span class="tag wait">Backend required</span></div>
+ <div class="card tablewrap"><table><thead><tr><th>Chain</th><th>Token</th><th>Wallet</th><th>Action</th><th>Amount</th><th>Transaction</th></tr></thead><tbody><tr><td colspan="6">Live verified whale feed will appear after blockchain indexer integration.</td></tr></tbody></table></div>
 </section>
-<section class="page" id="discovery">
- <h2>Meme Coin Discovery</h2>
- <div class="notice">New token profiles are discovery leads, not buy recommendations. Verify contract, liquidity, holders and risks independently.</div>
- <div class="card"><button class="btn primary" onclick="loadTokens()">Refresh new token profiles</button>
- <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Token</th><th>Chain</th><th>Token address</th><th>DexScreener</th></tr></thead><tbody id="tokens"><tr><td colspan="4">Press refresh to load recent token profiles.</td></tr></tbody></table></div>
+
+<section class="page" id="memes">
+ <h2>Meme Coin Scanner</h2>
+ <div class="notice">Token discovery data is sourced from public DexScreener feeds. Verify liquidity, contract address, chain and trading availability before considering a token. Exchange listings are not guaranteed.</div>
+ <div class="toolbar">
+  <select id="memeChain"><option value="">All Chains</option><option value="bsc">BNB Chain</option><option value="solana">Solana</option><option value="ethereum">Ethereum</option><option value="tron">TRON</option><option value="base">Base</option></select>
+  <button class="action" onclick="loadMemes()">Refresh Meme Scanner</button>
  </div>
+ <div class="card tablewrap"><table><thead><tr><th>Token</th><th>Chain</th><th>Price</th><th>Liquidity</th><th>24H Volume</th><th>24H Change</th><th>Contract</th><th>Chart</th></tr></thead><tbody id="memeRows"><tr><td colspan="8">Loading token discovery...</td></tr></tbody></table></div>
 </section>
+
 <section class="page" id="portfolio">
  <h2>Paper Trading Portfolio</h2>
- <div class="notice">Practice mode only. No real orders or exchange connection.</div>
+ <div class="notice">Practice tracking only. No real funds or exchange orders are involved.</div>
+ <div class="toolbar">
+  <input id="paperPair" placeholder="Example: BTCUSDT">
+  <select id="paperSide"><option>LONG</option><option>SHORT</option></select>
+  <input id="paperEntry" type="number" placeholder="Entry price">
+  <input id="paperAmount" type="number" placeholder="Amount in USDT">
+  <button class="action" onclick="addPaperTrade()">Add Paper Trade</button>
+ </div>
+ <div class="card tablewrap"><table><thead><tr><th>Pair</th><th>Side</th><th>Entry</th><th>USDT Size</th><th>Action</th></tr></thead><tbody id="paperRows"><tr><td colspan="5">No paper trades yet.</td></tr></tbody></table></div>
+</section>
+
+<section class="page" id="settings">
+ <h2>Terminal Settings</h2>
  <div class="card">
- <input id="pcoin" placeholder="Coin (e.g. BTCUSDT)">
- <input id="pentry" type="number" placeholder="Entry price">
- <input id="pqty" type="number" placeholder="Quantity">
- <button class="btn primary" onclick="addPosition()">Add paper position</button>
- <div class="tablewrap" style="margin-top:15px"><table><thead><tr><th>Coin</th><th>Entry</th><th>Quantity</th><th>Action</th></tr></thead><tbody id="positions"><tr><td colspan="4">No paper positions yet.</td></tr></tbody></table></div>
+  <h3>Backend Connection</h3>
+  <p class="muted">Backend URL is reserved for future signal history, whale indexers and alert services.</p>
+  <div class="toolbar"><input id="backendUrl" placeholder="https://your-backend.example.com" style="width:100%"><button class="action" onclick="saveBackend()">Save Backend URL</button></div>
+  <div id="settingsMessage" class="muted"></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>Data & Risk Notice</h3>
+  <p class="muted">Market data can be delayed or unavailable. Technical signals can be wrong. Always verify prices, liquidity, fees and risk before trading. This website does not execute trades.</p>
  </div>
 </section>
+
 </main>
-<footer>Crypto Alpha 360 · Research & paper trading terminal · Not financial advice</footer>
-<script>
+<footer>CRYPTO ALPHA 360 · Independent crypto market analysis · Signals only</footer><script>
+const API='https://api.binance.com';
+const FUT='https://fapi.binance.com';
 const $=id=>document.getElementById(id);
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+const money=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:8});
+const pct=n=>(Number(n)>=0?'+':'')+Number(n).toFixed(2)+'%';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let spotMarkets=[],futureMarkets=[];
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  b.classList.add('active');$(b.dataset.page).classList.add('active');
-});
-const coins=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT','DOGEUSDT','ADAUSDT','LINKUSDT','AVAXUSDT'];
-async function market(){
+}));
+
+async function getJSON(url){
+ const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json();
+}
+async function loadOverview(){
  try{
-  const r=await fetch('https://api.binance.com/api/v3/ticker/24hr');
-  if(!r.ok)throw Error('Market API unavailable');
-  const data=await r.json();
-  $('market').innerHTML=coins.map(c=>{
-   const x=data.find(t=>t.symbol===c);if(!x)return '';
-   const up=Number(x.priceChangePercent)>=0;
-   return `<div class="card"><div class="label">${c.replace('USDT',' / USDT')}</div><div class="value">$${Number(x.lastPrice).toLocaleString('en-US',{maximumFractionDigits:5})}</div><p class="${up?'green':'red'}">${up?'+':''}${Number(x.priceChangePercent).toFixed(2)}% (24h)</p></div>`;
+  const [ticker,info]=await Promise.all([
+   getJSON(API+'/api/v3/ticker/24hr?symbol=BTCUSDT'),
+   getJSON(API+'/api/v3/exchangeInfo')
+  ]);
+  $('btcPrice').textContent='$'+money(ticker.lastPrice);
+  $('btcChange').textContent=pct(ticker.priceChangePercent);
+  $('btcChange').className='metric '+(Number(ticker.priceChangePercent)>=0?'green':'red');
+  $('spotCount').textContent=info.symbols.filter(s=>s.status==='TRADING'&&s.quoteAsset==='USDT'&&s.isSpotTradingAllowed).length;
+  $('marketStatus').textContent='Binance data connected';
+  const all=await getJSON(API+'/api/v3/ticker/24hr');
+  const top=all.filter(x=>x.symbol.endsWith('USDT')).sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume)).slice(0,12);
+  $('overviewMarkets').innerHTML=top.map(x=>`<tr><td>${safe(x.symbol)}</td><td>$${money(x.lastPrice)}</td><td class="${Number(x.priceChangePercent)>=0?'green':'red'}">${pct(x.priceChangePercent)}</td><td>$${money(x.quoteVolume)}</td></tr>`).join('');
+ }catch(e){$('marketStatus').textContent='Market API unavailable';}
+}
+async function loadSpot(){
+ if($('spotExchange').value==='kcex'){
+  $('spotRows').innerHTML='<tr><td colspan="9">KCEX public market API integration is pending verification. Binance data is not being mislabeled as KCEX.</td></tr>';return;
+ }
+ $('spotRows').innerHTML='<tr><td colspan="9">Loading Binance spot markets...</td></tr>';
+ try{
+  const [info,tickers]=await Promise.all([getJSON(API+'/api/v3/exchangeInfo'),getJSON(API+'/api/v3/ticker/24hr')]);
+  const allowed=new Set(info.symbols.filter(s=>s.status==='TRADING'&&s.quoteAsset==='USDT'&&s.isSpotTradingAllowed).map(s=>s.symbol));
+  spotMarkets=tickers.filter(t=>allowed.has(t.symbol));
+  renderSpot();
+ }catch(e){$('spotRows').innerHTML='<tr><td colspan="9">Unable to load Binance spot data. Try again.</td></tr>';}
+}
+function renderSpot(){
+ const sort=$('spotSort').value;
+ const rows=[...spotMarkets].sort((a,b)=>sort==='change'?Math.abs(Number(b.priceChangePercent))-Math.abs(Number(a.priceChangePercent)):Number(b.quoteVolume)-Number(a.quoteVolume)).slice(0,100);
+ $('spotRows').innerHTML=rows.map(t=>{
+  const p=Number(t.lastPrice),change=Number(t.priceChangePercent);
+  const signal=change>1?'BUY':change< -1?'SELL':'WAIT';
+  const entry=p,sl=p*(signal==='SELL'?1.012:.988),tp1=p*(signal==='SELL'?.99:1.01),tp2=p*(signal==='SELL'?.98:1.02),tp3=p*(signal==='SELL'?.97:1.03);
+  return `<tr><td>${safe(t.symbol)}</td><td>$${money(p)}</td><td class="${change>=0?'green':'red'}">${pct(change)}</td><td><span class="tag ${signal==='BUY'?'buy':signal==='SELL'?'sell':'wait'}">${signal}</span></td><td>${money(entry)}</td><td>${money(tp1)}</td><td>${money(tp2)}</td><td>${money(tp3)}</td><td>${money(sl)}</td></tr>`;
+ }).join('');
+}
+async function loadFutures(){
+ if($('futureExchange').value==='kcex'){
+  $('futureRows').innerHTML='<tr><td colspan="9">KCEX futures API integration is pending verification. No simulated KCEX signals are shown.</td></tr>';return;
+ }
+ $('futureRows').innerHTML='<tr><td colspan="9">Loading Binance USDT perpetual markets...</td></tr>';
+ try{
+  const [info,tickers]=await Promise.all([getJSON(FUT+'/fapi/v1/exchangeInfo'),getJSON(FUT+'/fapi/v1/ticker/24hr')]);
+  const allowed=new Set(info.symbols.filter(s=>s.status==='TRADING'&&s.quoteAsset==='USDT'&&s.contractType==='PERPETUAL').map(s=>s.symbol));
+  futureMarkets=tickers.filter(t=>allowed.has(t.symbol));
+  $('futureCount').textContent=futureMarkets.length;renderFutures();
+ }catch(e){$('futureRows').innerHTML='<tr><td colspan="9">Unable to load futures data. Try again.</td></tr>';}
+}
+async function analyzeFuture(symbol){
+ try{
+  const candles=await getJSON(FUT+'/fapi/v1/klines?symbol='+encodeURIComponent(symbol)+'&interval=1h&limit=60');
+  const closes=candles.map(c=>Number(c[4]));
+  const ema=(arr,n)=>{let k=2/(n+1),v=arr.slice(0,n).reduce((a,b)=>a+b,0)/n;for(let i=n;i<arr.length;i++)v=arr[i]*k+v*(1-k);return v;};
+  const gains=[],losses=[];
+  for(let i=1;i<closes.length;i++){let d=closes[i]-closes[i-1];gains.push(Math.max(0,d));losses.push(Math.max(0,-d));}
+  const ag=gains.slice(-14).reduce((a,b)=>a+b,0)/14,al=losses.slice(-14).reduce((a,b)=>a+b,0)/14;
+  const rsi=al===0?100:100-100/(1+ag/al);
+  const fast=ema(closes,9),slow=ema(closes,21),price=closes.at(-1);
+  const signal=fast>slow&&rsi>52&&rsi<72?'LONG':fast<slow&&rsi<48&&rsi>28?'SHORT':'WAIT';
+  const entry=price,sl=price*(signal==='LONG'?.99:signal==='SHORT'?1.01:1);
+  const t1=price*(signal==='LONG'?1.01:signal==='SHORT'?.99:1);
+  const t2=price*(signal==='LONG'?1.02:signal==='SHORT'?.98:1);
+  const t3=price*(signal==='LONG'?1.03:signal==='SHORT'?.97:1);
+  return {symbol,price,signal,entry,sl,t1,t2,t3,rsi};
+ }catch(e){return null;}
+}
+async function renderFutures(){
+ let sort=$('futureSort').value;
+ let rows=[...futureMarkets].sort((a,b)=>sort==='change'?Math.abs(Number(b.priceChangePercent))-Math.abs(Number(a.priceChangePercent)):Number(b.quoteVolume)-Number(a.quoteVolume)).slice(0,25);
+ $('futureRows').innerHTML='<tr><td colspan="9">Analyzing selected markets...</td></tr>';
+ let results=[];
+ for(let i=0;i<rows.length;i+=5){
+  const batch=await Promise.all(rows.slice(i,i+5).map(x=>analyzeFuture(x.symbol)));
+  results.push(...batch.filter(Boolean));
+ }
+ $('futureRows').innerHTML=results.map(x=>`<tr><td>${safe(x.symbol)}</td><td>$${money(x.price)}</td><td>1h RSI ${x.rsi.toFixed(1)}</td><td><span class="tag ${x.signal==='LONG'?'buy':x.signal==='SHORT'?'sell':'wait'}">${x.signal}</span></td><td>${money(x.entry)}</td><td>${money(x.t1)}</td><td>${money(x.t2)}</td><td>${money(x.t3)}</td><td>${money(x.sl)}</td></tr>`).join('');
+}
+async function loadMemes(){
+ $('memeRows').innerHTML='<tr><td colspan="8">Searching public token discovery feeds...</td></tr>';
+ try{
+  const [a,b]=await Promise.all([
+   getJSON('https://api.dexscreener.com/token-profiles/latest/v1'),
+   getJSON('https://api.dexscreener.com/token-boosts/latest/v1')
+  ]);
+  const tokens=[...a,...b],seen=new Set(),filtered=tokens.filter(t=>{
+   const key=t.chainId+':'+t.tokenAddress;if(seen.has(key))return false;seen.add(key);
+   return !$('memeChain').value||t.chainId===$('memeChain').value;
+  }).slice(0,30);
+  if(!filtered.length){$('memeRows').innerHTML='<tr><td colspan="8">No matching discovery results right now.</td></tr>';return;}
+  const details=await Promise.all(filtered.map(async t=>{
+   try{return {...t,detail:await getJSON('https://api.dexscreener.com/latest/dex/tokens/'+encodeURIComponent(t.tokenAddress))};}catch(e){return t;}
+  }));
+  $('memeRows').innerHTML=details.map(t=>{
+   const p=t.detail?.pairs?.filter(x=>x.chainId===t.chainId)?.sort((x,y)=>(y.liquidity?.usd||0)-(x.liquidity?.usd||0))[0];
+   const url=t.url||('https://dexscreener.com/'+t.chainId+'/'+t.tokenAddress);
+   return `<tr><td>${safe(p?.baseToken?.symbol||'Unknown')}</td><td>${safe(t.chainId)}</td><td>${p?'$'+money(p.priceUsd):'--'}</td><td>${p?'$'+money(p.liquidity?.usd||0):'--'}</td><td>${p?'$'+money(p.volume?.h24||0):'--'}</td><td>${p?pct(p.priceChange?.h24||0):'--'}</td><td>${safe(t.tokenAddress.slice(0,10))}...</td><td><a href="${safe(url)}" target="_blank" rel="noopener" style="color:#5b9cff">Open</a></td></tr>`;
   }).join('');
-  $('connection').textContent='● Market data connected';
- }catch(e){$('connection').textContent='● Market data unavailable';}
+ }catch(e){$('memeRows').innerHTML='<tr><td colspan="8">Token discovery API unavailable. Try again later.</td></tr>';}
 }
-async function scan(type){
- const coin=$(type==='spot'?'spotcoin':'futurecoin').value;
- const out=$(type==='spot'?'spotsignal':'futuressignal');
- out.textContent='Scanning market data...';
- try{
-  const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${coin}&interval=1h&limit=100`);
-  if(!r.ok)throw Error('Unable to fetch candles');
-  const rows=await r.json(), closes=rows.map(x=>Number(x[4]));
-  const ema=(arr,n)=>arr.slice(-n).reduce((a,b)=>a+b,0)/n;
-  const e9=ema(closes,9),e21=ema(closes,21),price=closes.at(-1);
-  const changes=closes.slice(-15).map((v,i,a)=>i?v-a[i-1]:0).slice(1);
-  const gains=changes.filter(v=>v>0).reduce((a,b)=>a+b,0)/14;
-  const losses=Math.abs(changes.filter(v=>v<0).reduce((a,b)=>a+b,0))/14;
-  const rs=losses===0?100:gains/losses;
-  const rsi=100-(100/(1+rs));
-  const side=e9>e21&&rsi<70?'BUY':e9<e21&&rsi>30?'SELL':'WAIT';
-  const direction=side==='BUY'?'LONG':side==='SELL'?'SHORT':'WAIT';
-  const entry=price,sl=side==='BUY'?price*.985:price*1.015;
-  const tp1=side==='BUY'?price*1.015:price*.985;
-  const tp2=side==='BUY'?price*1.03:price*.97;
-  const tp3=side==='BUY'?price*1.05:price*.95;
-  out.innerHTML=`<div class="grid">
-   <div class="card signal"><div class="label">${type==='spot'?'SPOT SETUP':'FUTURES SETUP'}</div><div class="value ${side==='BUY'?'green':side==='SELL'?'red':'gold'}">${type==='spot'?side:direction}</div><p class="small">${coin} · 1h candles</p></div>
-   <div class="card"><div class="label">Entry reference</div><div class="value">$${entry.toPrecision(8)}</div></div>
-   <div class="card"><div class="label">Stop Loss</div><div class="value red">$${sl.toPrecision(8)}</div></div>
-   <div class="card"><div class="label">Take Profit 1</div><div class="value green">$${tp1.toPrecision(8)}</div></div>
-   <div class="card"><div class="label">Take Profit 2</div><div class="value green">$${tp2.toPrecision(8)}</div></div>
-   <div class="card"><div class="label">Take Profit 3</div><div class="value green">$${tp3.toPrecision(8)}</div></div>
-  </div><p>RSI(14): <b>${rsi.toFixed(1)}</b> · EMA 9: $${e9.toPrecision(7)} · EMA 21: $${e21.toPrecision(7)}</p>
-  <p class="small">Rule-based indicator scan, not an AI prediction. TP/SL are illustrative 1.5%, 3%, 5% reference levels, not guaranteed support or resistance. Recheck live price, fees and volatility before trading.</p>`;
- }catch(e){out.textContent='Scan failed: '+e.message+'. Try again later.';}
-}
-async function loadTokens(){
- const body=$('tokens');body.innerHTML='<tr><td colspan="4">Loading...</td></tr>';
- try{
-  const r=await fetch('https://api.dexscreener.com/token-profiles/latest/v1');
-  if(!r.ok)throw Error('Token feed unavailable');
-  const data=await r.json();
-  body.innerHTML=data.slice(0,30).map(t=>`<tr><td>${t.tokenAddress.slice(0,8)}...</td><td>${t.chainId}</td><td>${t.tokenAddress.slice(0,18)}...</td><td><a style="color:#79aaff" target="_blank" rel="noopener" href="https://dexscreener.com/${t.chainId}/${t.tokenAddress}">View</a></td></tr>`).join('');
- }catch(e){body.innerHTML='<tr><td colspan="4">Could not load token feed. Try again later.</td></tr>';}
-}
-let watch=[];
+function getWallets(){try{return JSON.parse(localStorage.getItem('ca360_wallets')||'[]');}catch(e){return [];}}
 function addWallet(){
- const address=$('wallet').value.trim();if(!address)return;
- watch.push({chain:$('chain').value,address});
- $('wallets').innerHTML=watch.map(w=>`<p>${w.chain}: ${w.address}</p>`).join('');
- $('wallet').value='';
+ const value=$('walletInput').value.trim();if(!value)return;
+ const list=getWallets();if(!list.includes(value))list.push(value);
+ localStorage.setItem('ca360_wallets',JSON.stringify(list));$('walletInput').value='';renderWallets();
 }
-let positions=[];
-function addPosition(){
- const coin=$('pcoin').value.trim(),entry=Number($('pentry').value),qty=Number($('pqty').value);
- if(!coin||entry<=0||qty<=0){alert('Enter valid coin, entry and quantity');return;}
- positions.push({coin,entry,qty});renderPositions();
+function renderWallets(){
+ const list=getWallets();
+ $('walletList').innerHTML=list.length?list.map((w,i)=>`<div style="padding:8px 0;border-bottom:1px solid #24344c;word-break:break-all">${safe(w)} <button class="action" onclick="removeWallet(${i})">Remove</button></div>`).join(''):'No wallets added yet.';
 }
-function renderPositions(){
- $('positions').innerHTML=positions.map((p,i)=>`<tr><td>${p.coin}</td><td>${p.entry}</td><td>${p.qty}</td><td><button class="btn" onclick="removePosition(${i})">Remove</button></td></tr>`).join('')||'<tr><td colspan="4">No paper positions yet.</td></tr>';
+function removeWallet(i){const list=getWallets();list.splice(i,1);localStorage.setItem('ca360_wallets',JSON.stringify(list));renderWallets();}
+function getPaper(){try{return JSON.parse(localStorage.getItem('ca360_paper')||'[]');}catch(e){return [];}}
+function addPaperTrade(){
+ const pair=$('paperPair').value.trim().toUpperCase(),side=$('paperSide').value,entry=Number($('paperEntry').value),amount=Number($('paperAmount').value);
+ if(!pair||entry<=0||amount<=0){alert('Enter valid pair, entry and amount');return;}
+ const list=getPaper();list.push({pair,side,entry,amount});localStorage.setItem('ca360_paper',JSON.stringify(list));
+ $('paperPair').value='';$('paperEntry').value='';$('paperAmount').value='';renderPaper();
 }
-function removePosition(i){positions.splice(i,1);renderPositions();}
-market();setInterval(market,60000);
+function renderPaper(){
+ const list=getPaper();
+ $('paperRows').innerHTML=list.length?list.map((x,i)=>`<tr><td>${safe(x.pair)}</td><td>${safe(x.side)}</td><td>${money(x.entry)}</td><td>${money(x.amount)}</td><td><button class="action" onclick="removePaper(${i})">Close</button></td></tr>`).join(''):'<tr><td colspan="5">No paper trades yet.</td></tr>';
+}
+function removePaper(i){const list=getPaper();list.splice(i,1);localStorage.setItem('ca360_paper',JSON.stringify(list));renderPaper();}
+function saveBackend(){
+ localStorage.setItem('ca360_backend',$('backendUrl').value.trim());
+ $('settingsMessage').textContent='URL saved in this browser. Backend features are not active until a server is connected.';
+}
+$('spotSort').addEventListener('change',renderSpot);
+$('futureSort').addEventListener('change',renderFutures);
+$('memeChain').addEventListener('change',loadMemes);
+$('spotExchange').addEventListener('change',loadSpot);
+$('futureExchange').addEventListener('change',loadFutures);
+async function start(){
+ $('backendUrl').value=localStorage.getItem('ca360_backend')||'';
+ await loadOverview();
+ await Promise.all([loadSpot(),loadFutures(),loadMemes()]);
+ renderWallets();renderPaper();
+}
+start();
+setInterval(loadOverview,60000);
 </script>
 </body>
 </html>
